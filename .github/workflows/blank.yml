@@ -27,6 +27,7 @@ jobs:
           gradle-version: '8.10.2'
 
       - name: Build plugin JAR
+        working-directory: ReviveMe-Replica-1.21.1
         run: gradle build --no-daemon
 
       - name: Upload compiled JAR artifact
@@ -34,7 +35,7 @@ jobs:
         with:
           name: ReviveMeReplica-1.0.0-jar
           path: |
-            build/libs/*.jar
-            !build/libs/*-dev*.jar
-            !build/libs/*-sources*.jar
-            !build/libs/*-javadoc*.jar
+            ReviveMe-Replica-1.21.1/build/libs/*.jar
+            !ReviveMe-Replica-1.21.1/build/libs/*-dev*.jar
+            !ReviveMe-Replica-1.21.1/build/libs/*-sources*.jar
+            !ReviveMe-Replica-1.21.1/build/libs/*-javadoc*.jar
