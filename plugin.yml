@@ -1,0 +1,57 @@
+name: ReviveMeReplica
+version: '${version}'
+main: com.revivemereplica.ReviveMeReplicaPlugin
+api-version: '1.21'
+author: Replika independen (lihat docs/ untuk rujukan analisis plugin asli)
+description: >-
+  Replika mekanisme revive/down ala plugin ReviveMe (faviorivarola v0.4.4) untuk
+  Paper 1.21.1. Ditulis ulang dari nol (clean-room), bukan rilis resmi ReviveMe.
+softdepend: [CrackShot, Citizens, QualityArmory]
+
+commands:
+  reviveme:
+    description: Perintah utama ReviveMeReplica
+    usage: /<command> help
+    aliases: [re]
+
+# Plugin.yml ReviveMe asli tidak mendeklarasikan satupun permission node secara
+# eksplisit. Efeknya di Bukkit: node yang tidak terdaftar otomatis dianggap
+# default "op" (true untuk OP, false untuk non-OP) ketika dicek lewat
+# hasPermission(). Di bawah ini kami deklarasikan node yang sama secara
+# eksplisit (supaya kelihatan rapi di plugin manajemen permission seperti
+# LuckPerms), tapi default-nya SENGAJA tetap "op" supaya siapa yang punya akses
+# secara default persis sama dengan plugin asli — tidak menambah atau
+# mengurangi akses siapa pun.
+permissions:
+  ReviveMe.reload:
+    description: Reload config.yml lewat /reviveme reload
+    default: op
+  ReviveMe.revive.others:
+    description: Paksa revive pemain lain lewat /reviveme revive <player>
+    default: op
+  ReviveMe.down.others:
+    description: Paksa jatuhkan status down ke pemain lain lewat /reviveme down <player>
+    default: op
+  ReviveMe.debug:
+    description: Toggle mode debug lewat /reviveme debug
+    default: op
+  ReviveMe.reliving:
+    description: >-
+      Syarat menjadi "penolong" (hanya diberlakukan kalau config
+      permissions.revivePlayerEnablePermission diaktifkan)
+    default: op
+  ReviveMe.shotdown:
+    description: >-
+      Syarat bisa masuk status down sama sekali (hanya diberlakukan kalau
+      config permissions.reviveVictimEnablePermission diaktifkan)
+    default: op
+  ReviveMe.ItemStealPlayer:
+    description: >-
+      Syarat boleh membuka inventori korban yang sedang down (hanya
+      diberlakukan kalau config itemSteal & permissions.itemStealPlayer aktif)
+    default: op
+  ReviveMe.ItemStealVictim:
+    description: >-
+      Syarat korban "boleh" dijarah inventorinya saat down (hanya diberlakukan
+      kalau config itemSteal & permissions.itemStealVictim aktif)
+    default: op

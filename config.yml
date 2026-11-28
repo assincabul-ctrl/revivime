@@ -1,0 +1,130 @@
+# =====================================================================
+#  ReviveMeReplica - config.yml
+#  Skema & nilai default di bawah ini dibuat identik dengan plugin
+#  ReviveMe asli (v0.4.4) berdasarkan hasil analisis di docs/01-ANALISIS-PLUGIN-ASLI.md
+#  supaya migrasi dari config lama Anda tinggal salin-tempel nilai yang
+#  sudah Anda ubah. Teks pesan ditulis ulang sendiri (bukan disalin dari
+#  plugin asli) dan sekarang memakai format MiniMessage (mendukung warna
+#  hex persis), bukan kode warna '&' lama.
+# =====================================================================
+
+# --- Totem of Undying ---
+totem-first: false   # true = totem asli di tangan selalu diprioritaskan sebelum pemain masuk status "down"
+
+potion:
+  enable: false
+  effect: BLINDNESS
+  level: 1
+
+# --- Alur utama ---
+EnableForceDeath: true   # berdiri (stop sneak) saat down dianggap "menyerah" -> dipaksa mati (totem asli tetap dihormati)
+relivedHealth: 0.5       # HP (dalam poin, 1 hati = 2.0) setelah berhasil direvive
+relivingTime: 10         # lama proses revive, dalam detik
+itemSteal: false         # izinkan penolong menjarah inventori korban setelah invulnerability habis
+
+# --- Daftar world ---
+disbleWorldsEnable: true
+enableWorldsEnable: false
+disableWorlds: [world_the_end, world_nether]
+enableWorlds: [world]
+
+# --- Timer (detik) ---
+delays:
+  deathDelay: 90           # waktu sebelum dipaksa mati kalau belum direvive
+  invulnerabilityDelay: 30 # damage masuk diabaikan total selama jendela ini setelah down
+
+# --- Tampilan HUD selama down & proses revive ---
+info:
+  scoreboard: true
+  title: false
+  chat: false   # (belum diimplementasikan - sama seperti plugin asli)
+
+# Palet warna HUD (format MiniMessage). Dipakai di scoreboard, title, dan
+# actionbar. Ini bagian yang Anda minta ditingkatkan tampilannya.
+hud:
+  colorDasar: "#6F4E2F"   # cokelat - warna dasar/border teks sekunder
+  colorAksen: "#D4AF37"   # emas - warna aksen utama (judul, progress bar)
+  colorTeks: "#F5F3EE"    # putih gading - warna teks informasi
+
+title:
+  title: "<hud_aksen><b>ROBOH</b></hud_aksen>"
+  subTitle: "<hud_teks>Status: <hud_aksen><STATUS></hud_aksen>  <hud_dasar>|</hud_dasar>  <hud_teks><BAR></hud_teks>"
+
+scoreboard:
+  judul: "<hud_aksen><b>⚑ ReviveMe</b></hud_aksen>"
+  baris_status_down: "<hud_teks>Status: <hud_dasar>Roboh</hud_dasar>"
+  baris_status_vulnerable: "<hud_teks>Status: <red>Rentan</red>"
+  baris_progress: "<hud_teks><BAR>"
+  baris_waktu_mati: "<hud_teks>Waktu tersisa: <hud_aksen><TIME></hud_aksen>"
+  baris_invulnerability: "<hud_teks>Tak bisa diserang: <hud_aksen><TIME></hud_aksen>"
+  baris_penolong: "<hud_teks>Direvive oleh: <hud_aksen><PLAYER></hud_aksen>"
+
+playersConfig:
+  speed: 0.04   # walk speed saat down (default Minecraft normal = 0.2)
+
+messages:
+  prefix: "<hud_dasar>[<hud_aksen>ReviveMe</hud_aksen>]</hud_dasar> "
+  shotDown:
+    korban: "<hud_teks>Kamu roboh! Minta pemain lain berdiri di dekatmu untuk direvive."
+    penyerang: "<hud_teks><hud_aksen><VICTIM></hud_aksen> berhasil kamu jatuhkan dan kini dalam status roboh."
+  startReliving:
+    penolong: "<hud_teks>Mulai merevive <hud_aksen><VICTIM></hud_aksen>... tetap berada di dekatnya."
+    korban: "<hud_teks><hud_aksen><PLAYER></hud_aksen> sedang mencoba merevivemu."
+  cancelReliving:
+    penolong: "<red>Proses revive dibatalkan (terlalu jauh / pindah dunia)."
+    korban: "<red>Proses revive terhadapmu dibatalkan."
+  revivedSuccessfully:
+    korban: "<green>Kamu berhasil direvive oleh <hud_aksen><PLAYER></hud_aksen>!"
+    penolong: "<green>Berhasil merevive <hud_aksen><VICTIM></hud_aksen>!"
+  forceDeath:
+    korban: "<red>Waktu habis - kamu tidak sempat direvive."
+  noPermission: "<red>Kamu tidak punya izin <hud_aksen><PERMISSION></hud_aksen> untuk melakukan ini."
+  commandBlocked: "<red>Command tidak bisa dipakai selagi kamu roboh."
+  reloadSuccess: "<green>Konfigurasi ReviveMeReplica berhasil dimuat ulang."
+
+permissions:
+  revivePlayerEnablePermission: false   # kalau true, butuh permission ReviveMe.reliving utk jadi penolong
+  reviveVictimEnablePermission: false   # kalau true, butuh permission ReviveMe.shotdown utk bisa down
+  itemStealPlayer: false                # kalau true, butuh permission ReviveMe.ItemStealPlayer utk menjarah
+  itemStealVictim: false                # kalau true, butuh permission ReviveMe.ItemStealVictim supaya korban boleh dijarah
+
+sounds:
+  reliving: 1                                   # nada playNote (1-9) tiap detik proses revive
+  noPermission: ENTITY_VILLAGER_NO
+  revivedSuccessfully: ENTITY_MAGMA_CUBE_JUMP
+
+CitizensCompatibility:
+  enable: false
+  damagedNpc: false
+
+CrackShotCompatibility:
+  enable: false
+  useWeaponIfDamaged: false
+
+QualityArmoryCompatibility:
+  enable: false
+  useWeaponIfDamaged: false
+
+# Dipertahankan sesuai keputusan Anda: cek update & pesan promosi "versi
+# premium" persis seperti plugin ReviveMe asli (mengarah ke halaman
+# SpigotMC pembuat aslinya, faviorivarola - bukan halaman replika ini).
+# Matikan lewat command /reviveme mdisable atau set enable: false di sini.
+legacyUpdateAndPromoMessage:
+  enable: true
+  spigotResourceId: 78184
+  delaySeconds: 10
+
+commands-blacklist:
+  - "spawn"
+  - "home"
+  - "tpa"
+  - "tpaccept"
+  - "tphere"
+  - "tp"
+  - "tpall"
+  - "warp"
+  - "back"
+  - "rtp"
+  - "wild"
+  - "jail"
+  - "kit"
